@@ -6,104 +6,129 @@
 <title>UNLICHARGE - Game Top Up</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#f4f6fb}
-.top{background:#fff;padding:12px 20px;display:flex;align-items:center;justify-content:space-between}
-.logo{display:flex;align-items:center;gap:8px;font-size:26px;font-weight:900}
-.logo .u{width:38px;height:38px;background:#007bff;color:#fff;display:flex;align-items:center;justify-content:center;border-radius:8px;position:relative}
-.logo .u span{color:#0a1638;font-size:28px}
-.logo .unli{color:#007bff}.logo .charge{color:#0a1638}
-.search{flex:1;margin:0 20px}
-.search input{width:100%;padding:10px 14px;border:1px solid #ddd;border-radius:20px}
-.btns button{padding:8px 16px;border-radius:20px;border:1px solid #007bff;background:#fff;color:#007bff;font-weight:bold;cursor:pointer}
-.btns .login{background:#007bff;color:#fff}
-nav{background:#0a2a7a;display:flex;gap:5px;padding:0 20px;overflow-x:auto}
-nav a{color:#fff;text-decoration:none;padding:13px 12px;font-size:14px;font-weight:bold;white-space:nowrap}
-nav a.active,nav a:hover{background:#ff6b00}
-.live{background:#ff0000;color:#fff;font-size:10px;padding:2px 5px;border-radius:10px}
-.banner{margin:15px 20px;background:linear-gradient(90deg,#ff6b00,#ff9a00);color:#fff;padding:30px;border-radius:15px;display:flex;justify-content:space-between;align-items:center}
-.banner h1{font-size:32px}
-.banner p{margin:8px 0}
-.banner button{background:#0a2a7a;color:#fff;border:0;padding:10px 20px;border-radius:20px;font-weight:bold}
-.section{margin:15px 20px;background:#fff;padding:18px;border-radius:12px}
-.section h2{margin-bottom:14px;font-size:20px}
+body{background:#fff}
+.top{display:flex;align-items:center;gap:15px;padding:10px 20px}
+.logo{font-size:22px;font-weight:900;white-space:nowrap}
+.logo span{color:#007bff}
+.logo i{color:#007bff}
+.search{flex:1;display:flex;background:#f1f3f5;border-radius:20px;padding:5px 10px;align-items:center}
+.search input{border:0;outline:0;background:transparent;flex:1;padding:5px}
+.search button{background:#ff6b00;border:0;color:#fff;padding:5px 12px;border-radius:15px}
+.top-right{display:flex;gap:10px;align-items:center;font-size:13px}
+.login{border:1px solid #007bff;color:#007bff;padding:7px 15px;border-radius:20px;background:#fff;font-weight:bold}
+.register{background:#ff6b00;color:#fff;border:0;padding:8px 15px;border-radius:20px;font-weight:bold}
+nav{background:#0a2a7a;display:flex;gap:2px;padding:0 15px;overflow-x:auto}
+nav a{color:#fff;text-decoration:none;padding:13px 10px;font-size:13px;font-weight:bold;white-space:nowrap;display:flex;align-items:center;gap:5px}
+nav a.active{background:#001a4d;border-radius:8px 8px 0 0}
+.live{background:#ff0000;font-size:9px;padding:2px 5px;border-radius:8px}
+.hero{display:grid;grid-template-columns:2fr 1fr;gap:15px;padding:15px 20px}
+.main-banner{background:linear-gradient(135deg,#1a0b4a,#3b0f8a,#ff6b00);color:#fff;border-radius:15px;padding:25px;position:relative;overflow:hidden;min-height:260px}
+.main-banner .tag{background:#ff6b00;font-size:11px;padding:5px 10px;border-radius:15px;font-weight:bold}
+.main-banner h1{font-size:42px;line-height:42px;margin:10px 0}
+.main-banner h1 span{color:#ff9a00}
+.main-banner p{font-size:13px;opacity:.9}
+.btn-orange{background:#ff6b00;color:#fff;border:0;padding:10px 18px;border-radius:20px;font-weight:bold;margin-top:15px}
+.btn-outline{background:transparent;color:#fff;border:1px solid #fff;padding:10px 15px;border-radius:20px;margin-left:8px}
+.side{display:flex;flex-direction:column;gap:15px}
+.side-card{border-radius:15px;padding:18px;color:#fff;flex:1}
+.side-card h3{font-size:19px;line-height:22px}
+.side-card p{font-size:12px;margin:6px 0}
+.side-card button{background:#fff;border:0;padding:7px 14px;border-radius:15px;font-weight:bold;font-size:12px}
+.trust{display:flex;justify-content:space-between;background:#eef4ff;margin:0 20px;padding:14px 20px;border-radius:12px;flex-wrap:wrap;gap:10px}
+.trust b{font-size:13px}.trust span{font-size:11px;color:#666}
+.features{display:flex;gap:15px;margin:15px 20px;background:#fff;border:1px solid #eee;padding:15px;border-radius:12px;overflow-x:auto}
+.features div{flex:1;min-width:140px}.features b{font-size:13px}.features p{font-size:11px;color:#888}
+.sec{padding:10px 20px}
+.sec-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.tabs{display:flex;gap:8px}.tabs span{padding:6px 12px;border-radius:20px;background:#eee;font-size:12px}.tabs span.active{background:#0a2a7a;color:#fff}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.card{border:1px solid #eee;border-radius:12px;padding:12px;text-align:center;cursor:pointer}
-.card:hover{border-color:#007bff}
-.card .img{height:80px;background:#eef2ff;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:28px}
-.card b{display:block;margin-top:8px}
-.card span{font-size:12px;color:#777}
-.footer{background:#0a1638;color:#fff;padding:25px 20px;margin-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px}
-.footer h3{margin-bottom:10px}
-.footer p{font-size:13px;color:#ccc;line-height:22px}
-.f-logo{font-size:24px;font-weight:900}
-.f-logo .unli{color:#007bff}.f-logo .charge{color:#fff}
-@media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}.search{display:none}.banner h1{font-size:22px}}
+.card{border:1px solid #eee;border-radius:12px;overflow:hidden}
+.card-img{height:110px;display:flex;align-items:center;justify-content:center;font-size:35px;color:#fff;font-weight:900;text-align:center}
+.card-body{padding:10px;text-align:center}
+.card-body b{font-size:13px}.card-body p{font-size:11px;color:#888}
+.card-body button{width:100%;background:#ff6b00;color:#fff;border:0;padding:7px;border-radius:20px;font-weight:bold;margin-top:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:10px 20px}
+.mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mini{border-radius:12px;padding:15px;text-align:center;color:#fff;min-height:100px;display:flex;flex-direction:column;justify-content:center}
+.mini button{margin-top:10px;border:0;padding:7px;border-radius:15px;font-weight:bold}
+.mini-grid2{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.cta{margin:15px 20px;background:linear-gradient(90deg,#0a2a7a,#ff6b00);color:#fff;padding:18px;border-radius:12px;display:flex;justify-content:space-between;align-items:center}
+.cta button{background:#ff6b00;color:#fff;border:0;padding:9px 16px;border-radius:20px;font-weight:bold}
+.footer{background:#0a2a7a;color:#fff;padding:25px 20px;display:grid;grid-template-columns:1.5fr 1fr 1fr 1.5fr;gap:20px;font-size:12px}
+.footer h4{margin-bottom:10px}.footer p{color:#ccc;line-height:20px}
+.social{display:flex;gap:8px;margin-top:10px}.social a{width:28px;height:28px;background:#ffffff22;display:flex;align-items:center;justify-content:center;border-radius:50%;color:#fff;text-decoration:none}
+.follow{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px}
+.follow a{color:#fff;text-decoration:none;padding:7px 12px;border-radius:20px;font-size:12px;font-weight:bold}
+@media(max-width:750px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.mini-grid2{grid-template-columns:repeat(2,1fr)}.search{display:none}.footer{grid-template-columns:1fr 1fr}.main-banner h1{font-size:32px}}
 </style>
 </head>
 <body>
 
 <div class="top">
-  <div class="logo"><div class="u">U<span>⚡</span></div><div><span class="unli">UNLI</span><span class="charge">CHARGE</span></div></div>
-  <div class="search"><input placeholder="Search Game, Voucher..."></div>
-  <div class="btns"><button>Register</button> <button class="login">Login</button></div>
+<div class="logo">⚡ <span>UNLI</span>CHARGE<sup>®</sup></div>
+<div class="search"><input placeholder="Search game, gift card, voucher..."><button>🔍</button> <span style="margin-left:8px;font-size:12px">All Categories ▼</span></div>
+<div class="top-right"><span>🌐 EN ▼</span><span>🛒 0</span><button class="login">Login</button><button class="register">Register</button></div>
 </div>
 
 <nav>
-  <a href="#" class="active">Home</a>
-  <a href="#">Live Codes <span class="live">LIVE</span></a>
-  <a href="#">Game Top Up</a>
-  <a href="#">Gift Cards</a>
-  <a href="#">Subscription</a>
-  <a href="#">Vouchers</a>
-  <a href="#">Promotions</a>
-  <a href="#">🏆 Leaderboard</a>
-  <a href="#">24/7 Support</a>
+<a href="#" class="active">🏠 Home</a><a href="#">⚡ Live Codes <span class="live">LIVE</span></a><a href="#">🎮 Game Top Up</a><a href="#">🎁 Gift Cards</a><a href="#">👑 Subscription</a><a href="#">🎟️ Vouchers</a><a href="#">📢 Promotions</a><a href="#">🏆 Leaderboard</a><a href="#">🎧 24/7 Support</a>
 </nav>
 
-<div class="banner">
-  <div><h1>MEGA TOP UP FEST</h1><p>Top Up Game, Gift Card, Voucher, Subscription - 24/7 Instant</p><button>Top Up Now</button></div>
-  <div style="font-size:70px">⚡</div>
+<div class="hero">
+<div class="main-banner">
+<span class="tag">LIMITED TIME • MEGA EVENT</span>
+<h1>MEGA<br><span>TOP UP FEST</span></h1>
+<p><b>Bonus Diamond for Mobile Legends & More!</b><br>Instant top-up. Safe, fast & official.</p>
+<button class="btn-orange">TOP UP NOW →</button><button class="btn-outline">View Promo</button>
+<p style="margin-top:18px;font-size:12px">⚡ Instant Delivery &nbsp; 🛡️ Official & Secure</p>
+</div>
+<div class="side">
+<div class="side-card" style="background:linear-gradient(135deg,#4a1a6b,#8e2de2)"><span style="background:#fff;color:#000;font-size:10px;padding:3px 8px;border-radius:10px">GENSHIN IMPACT</span><h3>Genesis Crystal<br>Bonus Event</h3><p>Top up now for extra rewards</p><button>Top Up</button></div>
+<div class="side-card" style="background:linear-gradient(135deg,#c0392b,#e67e22)"><span style="background:#fff;color:#000;font-size:10px;padding:3px 8px;border-radius:10px">FREE FIRE</span><h3>BOOYAH SALE<br>IS HERE!</h3><p>Special diamond promo for Free Fire players</p><button>Grab Deal</button></div>
+</div>
 </div>
 
-<div class="section">
-  <h2>🎮 Top Up Game</h2>
-  <div class="grid">
-    <div class="card"><div class="img">🔥</div><b>Free Fire</b><span>Diamonds</span></div>
-    <div class="card"><div class="img">🎯</div><b>BGMI</b><span>UC</span></div>
-    <div class="card"><div class="img">💎</div><b>MLBB</b><span>Diamonds</span></div>
-    <div class="card"><div class="img">⚔️</div><b>Valorant</b><span>Points</span></div>
-    <div class="card"><div class="img">🏹</div><b>PUBG Mobile</b><span>UC</span></div>
-    <div class="card"><div class="img">🎮</div><b>Genshin Impact</b><span>Crystals</span></div>
-    <div class="card"><div class="img">👑</div><b>Clash of Clans</b><span>Gold Pass</span></div>
-    <div class="card"><div class="img">🚀</div><b>Roblox</b><span>Robux</span></div>
-  </div>
+<div class="trust">
+<div>⚡ <b>Instant Delivery</b><br><span>Top up in seconds</span></div>
+<div>🛡️ <b>100% Secure</b><br><span>Safe payment guarantee</span></div>
+<div>🎧 <b>24/7 Support</b><br><span>Fast customer service</span></div>
+<div>✅ <b>Official Top Up</b><br><span>Direct from publisher</span></div>
 </div>
 
-<div class="section">
-  <h2>🎁 Gift Cards</h2>
-  <div class="grid">
-    <div class="card"><div class="img">🎁</div><b>Google Play</b><span>Gift Card</span></div>
-    <div class="card"><div class="img">🍎</div><b>iTunes</b><span>Gift Card</span></div>
-    <div class="card"><div class="img">🎮</div><b>Steam Wallet</b><span>Gift Card</span></div>
-    <div class="card"><div class="img">🅿️</div><b>PlayStation</b><span>Gift Card</span></div>
-  </div>
+<div class="features">
+<div>⚡ <b>Instant Delivery</b><p>Top up in seconds</p></div>
+<div>🎁 <b>Gift Cards</b><p>See All Secure</p></div>
+<div>🎧 <b>100% BattleGround</b><p>Safe payment guarantee</p></div>
+<div>🏆 <b>24/7 Support</b><p>Distronem Cyelup</p></div>
+<div>👑 <b>Official Top Up</b><p>Direct from publisher</p></div>
 </div>
 
-<div class="section">
-  <h2>👑 Subscription</h2>
-  <div class="grid">
-    <div class="card"><div class="img">🎬</div><b>Netflix</b><span>Subscription</span></div>
-    <div class="card"><div class="img">🎵</div><b>Spotify</b><span>Premium</span></div>
-    <div class="card"><div class="img">▶️</div><b>YouTube Premium</b><span>Subscription</span></div>
-    <div class="card"><div class="img">🎥</div><b>Disney+ Hotstar</b><span>Subscription</span></div>
-  </div>
+<div class="sec">
+<div class="sec-head"><h2>❘ Top Up Game 🎮</h2><div class="tabs"><span class="active">All Games</span><span>Most Popular</span><span>New</span><span>Fast Top Up</span></div><a href="#" style="color:#007bff;text-decoration:none;font-size:13px">See All ></a></div>
+<div class="grid">
+<div class="card"><div class="card-img" style="background:linear-gradient(135deg,#6a11cb,#2575fc)">MLBB</div><div class="card-body"><b>Mobile Legends</b><p>Diamond • Instant</p><button>Top Up</button></div></div>
+<div class="card"><div class="card-img" style="background:linear-gradient(135deg,#000,#444)">BGMI</div><div class="card-body"><b>BGMI</b><p>UC • Instant</p><button>Top Up</button></div></div>
+<div class="card"><div class="card-img" style="background:linear-gradient(135deg,#ff6b00,#ffcc00)">FREE FIRE</div><div class="card-body"><b>Free Fire</b><p>Diamond • Instant</p><button>Top Up</button></div></div>
+<div class="card"><div class="card-img" style="background:linear-gradient(135deg,#1e3c72,#2a5298)">PUBG MOBILE</div><div class="card-body"><b>PUBG Mobile</b><p>UC • Instant</p><button>Top Up</button></div></div>
+<div class="card"><div class="card-img" style="background:linear-gradient(135deg,#ff416c,#ff4b2b)">VALORANT</div><div class="card-body"><b>Valorant</b><p>VP • Instant</p><button>Top Up</button></div></div>
+<div class="card"><div class="card-img" style="background:linear-gradient(135deg,#11998e,#38ef7d)">GENSHIN</div><div class="card-body"><b>Genshin Impact</b><p>Genesis Crystal • Instant</p><button>Top Up</button></div></div>
+<div class="card"><div class="card-img" style="background:linear-gradient(135deg,#f7971e,#ffd200)">ROBLOX</div><div class="card-body"><b>Roblox</b><p>Robux • Instant</p><button>Top Up</button></div></div>
+<div class="card"><div class="card-img" style="background:linear-gradient(135deg,#232526,#414345)">CALL OF DUTY</div><div class="card-body"><b>Call of Duty Mobile</b><p>CP • Instant</p><button>Top Up</button></div></div>
+</div>
 </div>
 
-<div class="footer">
-  <div><div class="f-logo"><span class="unli">UNLI</span><span class="charge">CHARGE</span> ⚡</div><p>India's Trusted Game Top Up Store<br>Instant Delivery | 24/7 Support | Secure Payment</p></div>
-  <div><h3>Payment Methods</h3><p>UPI • Paytm • PhonePe • GPay • Card • Net Banking</p></div>
-  <div><h3>Customer Service</h3><p>WhatsApp Support<br>Live Chat • 24/7 Available</p></div>
+<div class="two">
+<div><div class="sec-head"><h3>🎁 Gift Cards</h3><a href="#" style="font-size:12px">See All ></a></div><div class="mini-grid">
+<div class="mini" style="background:#fff;color:#000;border:1px solid #eee"><b>Google Play</b><span style="font-size:11px">Gift Card</span><button style="background:#007bff;color:#fff">Buy Now</button></div>
+<div class="mini" style="background:#111"><b>STEAM</b><span style="font-size:11px">Wallet Gift Card</span><button style="background:#007bff;color:#fff">Buy Now</button></div>
+<div class="mini" style="background:#003791"><b>PlayStation Store</b><span style="font-size:11px">Gift Card</span><button style="background:#007bff;color:#fff">Buy Now</button></div>
+</div></div>
+<div><div class="sec-head"><h3>👑 Subscription</h3><a href="#" style="font-size:12px">See All ></a></div><div class="mini-grid2">
+<div class="mini" style="background:#000"><b>N</b><span style="font-size:11px">Netflix Premium</span><button style="background:#e50914;color:#fff">Buy Now</button></div>
+<div class="mini" style="background:#111"><b>Spotify</b><span style="font-size:11px">Premium</span><button style="background:#1db954;color:#fff">Buy Now</button></div>
+<div class="mini" style="background:#c00"><b>YouTube</b><span style="font-size:11px">Premium</span><button style="background:#ff0000;color:#fff">Buy Now</button></div>
+<div class="mini" style="background:#5865F2"><b>Discord</b><span style="font-size:11px">Nitro</span><button style="background:#fff;color:#000">Buy Now</button></div>
+</div></div>
 </div>
 
-</body>
-</html>
+<div class="cta"><div><b>Now to UNLICHARGE?</b><p style="font-size:12px">Create an account and get started with fast, secure top-ups anytime, anywhere.</p></div><div><button>Register Now</button> <button style
